@@ -1,11 +1,21 @@
 const express = require("express");
 const { users, findUserById } = require("./db");
+const { searchUsersByName } = require("./search");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get("/search", (req, res) => {
+  searchUsersByName(req.query.name, (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: "search failed" });
+    }
+    res.json(rows);
+  });
 });
 
 app.get("/users", (req, res) => {
