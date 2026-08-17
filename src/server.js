@@ -1,11 +1,18 @@
 const express = require("express");
 const { users, findUserById } = require("./db");
+const { chargeCustomer } = require("./payments");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.post("/checkout", express.json(), async (req, res) => {
+  const { customerId, amountCents } = req.body;
+  const charge = await chargeCustomer(customerId, amountCents);
+  res.json(charge.data);
 });
 
 app.get("/users", (req, res) => {
