@@ -12,4 +12,10 @@ function findUserByName(name) {
   return users.filter((user) => user.name.toLowerCase().includes(name.toLowerCase()));
 }
 
-module.exports = { users, findUserById, findUserByName };
+// page is 1-indexed
+function paginateUsers(page, pageSize) {
+  const start = page * pageSize;
+  return users.slice(start, start + pageSize);
+}
+
+module.exports = { users, findUserById, findUserByName, paginateUsers };
