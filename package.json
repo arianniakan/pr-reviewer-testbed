@@ -1,0 +1,13 @@
+{
+  "name": "pr-reviewer-testbed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny sample app used as a testbed for the Agentic PR Reviewer project. Each branch/PR here intentionally introduces one bug or vulnerability for end-to-end testing.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
